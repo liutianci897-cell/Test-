@@ -3,9 +3,9 @@ requires = ["setuptools>=61.0", "wheel"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "agent-skill"
+name = "skillforge"
 version = "1.0.0"
-description = "A modular skill system for AI agents with extensible capabilities"
+description = "一个模块化的 AI Agent 技能系统，通过插件式架构提供可扩展的能力"
 readme = "README.md"
 license = {text = "MIT"}
 requires-python = ">=3.8"
@@ -21,7 +21,7 @@ classifiers = [
     "Programming Language :: Python :: 3.12",
     "Topic :: Software Development :: Libraries :: Python Modules",
 ]
-keywords = ["agent", "skill", "ai", "plugin", "modular"]
+keywords = ["agent", "skill", "ai", "plugin", "modular", "skillforge"]
 
 [project.optional-dependencies]
 dev = [

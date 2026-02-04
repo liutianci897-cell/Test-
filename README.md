@@ -1,50 +1,50 @@
-# Agent Skill
+# SkillForge
 
-A modular skill system for AI agents that enables extensible capabilities through a plugin-based architecture.
+一个模块化的 AI Agent 技能系统，通过插件式架构提供可扩展的能力。
 
-## Features
+## 特性
 
-- **Modular Skills**: Create reusable, self-contained skills with clear interfaces
-- **Skill Registry**: Centralized management for discovering and organizing skills
-- **Skill Executor**: Execute skills with lifecycle hooks and error handling
-- **Tag-based Discovery**: Find skills by tags for dynamic capability matching
-- **Type-safe**: Full type hints for better IDE support and code quality
+- **模块化技能**：创建可复用、自包含的技能，接口清晰
+- **技能注册中心**：集中管理、发现和组织技能
+- **技能执行器**：支持生命周期钩子和错误处理
+- **标签发现**：通过标签动态匹配和查找技能
+- **类型安全**：完整的类型提示，提供更好的 IDE 支持
 
-## Installation
+## 安装
 
 ```bash
 pip install -e .
 ```
 
-For development:
+开发环境安装：
 ```bash
 pip install -e ".[dev]"
 ```
 
-## Quick Start
+## 快速开始
 
 ```python
 from agent_skill import Skill, SkillResult, SkillRegistry, SkillExecutor
 from agent_skill.skills import GreetingSkill, CalculatorSkill
 
-# Create a registry and register skills
+# 创建注册中心并注册技能
 registry = SkillRegistry()
 registry.register(GreetingSkill())
 registry.register(CalculatorSkill())
 
-# Create an executor
+# 创建执行器
 executor = SkillExecutor(registry)
 
-# Run a skill
-result = executor.run("greeting", {"name": "Alice", "style": "formal"})
-print(result.data)  # "Good day, Alice. It is a pleasure to meet you."
+# 运行技能
+result = executor.run("greeting", {"name": "小明", "style": "formal"})
+print(result.data)  # "Good day, 小明. It is a pleasure to meet you."
 
-# Run calculations
+# 执行计算
 result = executor.run("calculator", {"operation": "multiply", "a": 7, "b": 6})
 print(result.data)  # 42
 ```
 
-## Creating Custom Skills
+## 创建自定义技能
 
 ```python
 from typing import Any, Dict, List
@@ -57,7 +57,7 @@ class MyCustomSkill(Skill):
 
     @property
     def description(self) -> str:
-        return "Description of what my skill does"
+        return "我的自定义技能描述"
 
     @property
     def tags(self) -> List[str]:
@@ -69,57 +69,60 @@ class MyCustomSkill(Skill):
 
     def execute(self, context: Dict[str, Any]) -> SkillResult:
         data = context.get("input_data")
-        # Your skill logic here
+        # 你的技能逻辑
         result = process(data)
         return SkillResult.success(data=result)
 ```
 
-## Using Lifecycle Hooks
+## 使用生命周期钩子
 
 ```python
 executor = SkillExecutor(registry)
 
-# Add logging hooks
+# 添加前置钩子（执行前）
 executor.add_pre_hook(
-    lambda skill, ctx: print(f"Starting: {skill.name}")
+    lambda skill, ctx: print(f"开始执行: {skill.name}")
 )
 
+# 添加后置钩子（执行后）
 executor.add_post_hook(
-    lambda skill, ctx, result: print(f"Finished: {skill.name} - {result.status}")
+    lambda skill, ctx, result: print(f"执行完成: {skill.name} - {result.status}")
 )
 
-# Add error handling
+# 添加错误处理器
 executor.add_error_handler(
-    lambda skill, ctx, error: SkillResult.failure(f"Handled: {error}")
+    lambda skill, ctx, error: SkillResult.failure(f"错误已处理: {error}")
 )
 ```
 
-## Built-in Skills
+## 内置技能
 
-- **GreetingSkill**: Generate personalized greetings in various styles
-- **CalculatorSkill**: Perform mathematical operations
-- **TextProcessorSkill**: Text manipulation (uppercase, reverse, word count, etc.)
+| 技能 | 说明 |
+|------|------|
+| **GreetingSkill** | 生成各种风格的个性化问候语 |
+| **CalculatorSkill** | 执行数学运算（加减乘除、幂运算、取模） |
+| **TextProcessorSkill** | 文本处理（大小写转换、反转、字数统计等） |
 
-## Project Structure
+## 项目结构
 
 ```
 agent_skill/
-├── __init__.py          # Package exports
-├── skill.py             # Base Skill class and SkillResult
-├── registry.py          # SkillRegistry for managing skills
-├── executor.py          # SkillExecutor for running skills
-└── skills/              # Built-in skills
-    ├── greeting.py
-    ├── calculator.py
-    └── text_processor.py
+├── __init__.py          # 包导出
+├── skill.py             # Skill 基类和 SkillResult
+├── registry.py          # SkillRegistry 技能注册中心
+├── executor.py          # SkillExecutor 技能执行器
+└── skills/              # 内置技能
+    ├── greeting.py      # 问候技能
+    ├── calculator.py    # 计算器技能
+    └── text_processor.py # 文本处理技能
 ```
 
-## Running Tests
+## 运行测试
 
 ```bash
 pytest
 ```
 
-## License
+## 许可证
 
 MIT

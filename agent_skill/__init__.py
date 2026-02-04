@@ -1,8 +1,7 @@
 """
-Agent Skill Module
+SkillForge - AI Agent 技能系统
 
-A modular skill system for AI agents that enables
-extensible capabilities through a plugin-based architecture.
+一个模块化的 AI Agent 技能系统，通过插件式架构提供可扩展的能力。
 """
 
 from .skill import Skill, SkillResult
